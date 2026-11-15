@@ -25,6 +25,17 @@ Lessons for teens and pre-teens, written in plain words and copied from the app'
 - [How Do Hormones Work?](https://lunatracker.app/learn/hormones.html): How estrogen and progesterone change during your cycle, why they can change how you feel, and what to say when someone says you're "just PMSing."
 - [Question Box](https://lunatracker.app/questions.html): 34 questions about periods as a teen, how periods work, self care, talking to adults, puberty, reproductive system, pregnancy, about luna
 
+## Interactives
+
+Hands-on activities about puberty and the menstrual cycle, each with a short set of questions and answers.
+
+- [The Female Reproductive System](https://lunatracker.app/interactives/reproductive-system.html): A labeled, tap-to-explore diagram of the fallopian tubes, ovaries, uterus, cervix and vagina, with answers to common questions. Made for teens and tweens.
+- [How Does Puberty Begin?](https://lunatracker.app/interactives/how-puberty-begins.html): How does the body know when to start puberty? Tap the brain to make a hormone, send it to the body, and see how the message spreads. For teens and tweens.
+- [What Is a Hormone?](https://lunatracker.app/interactives/what-is-a-hormone.html): Hormones are the body's messengers. Make one, drag it to a cell, and see why a hormone only works on a cell with a receptor that fits it. For teens and tweens.
+- [The Changes of Puberty](https://lunatracker.app/interactives/puberty-changes.html): Drag hormones to the body to trigger the changes of puberty in females: breasts, hips, a growth spurt, body hair, sweat, discharge and periods.
+- [The Menstrual Cycle, Day by Day](https://lunatracker.app/interactives/menstrual-cycle.html): Tap any day on a 28-day wheel to watch the uterus lining shed and rebuild and the egg leave the ovary. An interactive menstrual cycle for teens and tweens.
+- [Why All These New Feelings?](https://lunatracker.app/interactives/feelings.html): New thoughts and feelings are a big part of puberty. Tap the brain to make one, then sort it into excited, unsure or nervous. There are no wrong answers.
+
 ## Policies
 
 - [Privacy Policy](https://lunatracker.app/privacy.html)

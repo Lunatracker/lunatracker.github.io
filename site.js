@@ -127,6 +127,10 @@
       buttons.forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.dataset.part === id));
       });
+      // The Interactives version also has leader lines to its labels.
+      root.querySelectorAll("line[data-part]").forEach(function (l) {
+        l.classList.toggle("is-active", l.dataset.part === id);
+      });
       var tpl = root.querySelector('template[data-part="' + id + '"]');
       if (tpl) text.innerHTML = tpl.innerHTML;
     };
