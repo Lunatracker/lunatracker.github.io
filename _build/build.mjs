@@ -21,7 +21,7 @@ import { interactives } from "./interactives.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "..");
 const icons = JSON.parse(readFileSync(join(here, "icons.json"), "utf8"));
-const CSS_VERSION = "20261213f";
+const CSS_VERSION = "20261213g";
 const YEAR = 2026;
 // When the Learn articles went live on the site. Give an article an `updated`
 // date in content.mjs when its copy changes.

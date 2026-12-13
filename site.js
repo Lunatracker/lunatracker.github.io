@@ -1,10 +1,12 @@
-// lunatracker.app: menu, scroll reveal, Question Box search, and the two
-// interactive Learn lessons. Every page works without this file.
+// lunatracker.app: menu, scroll reveal, Question Box search, store campaign
+// links, and the two interactive Learn lessons. Every page works without
+// this file.
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
 
   document.addEventListener("DOMContentLoaded", function () {
+    setupStoreCampaign();
     setupHeader();
     setupReveal();
     setupQuestionSearch();
@@ -12,6 +14,66 @@
     document.querySelectorAll("[data-body-diagram]").forEach(setupBodyDiagram);
     document.querySelectorAll("[data-cycle]").forEach(setupCycle);
   });
+
+  /* ---------- Store campaign links ---------- */
+
+  // Points the store badges at campaign links, so App Store Connect
+  // (Acquisition > Campaigns) and Play Console (acquisition by UTM) count
+  // installs from the website, and separately from each in-app "ask a
+  // parent" button. The app's text to a parent links to
+  // /parents?ref=ask_parent_<button> (askParentUrl in the app repo,
+  // apps/mobile/app/screens/onboarding/LunaPlusPaywallPage.tsx); keep the
+  // allowlist below in step with it.
+  //
+  // Privacy (COPPA): the campaign is one of a few fixed strings, the same for
+  // everyone; it never carries an identifier for a person or device, and
+  // anything not on the allowlist is ignored, so a link can't smuggle one
+  // through. Nothing is stored (no cookies, no storage) and nothing is sent
+  // anywhere until the visitor taps a badge and goes to the store, and the
+  // stores only report campaigns as aggregate counts.
+  var ASK_PARENT_CAMPAIGNS = {
+    ask_parent_onboarding_page: true,
+    ask_parent_onboarding_paywall: true,
+    ask_parent_paywall: true,
+  };
+  var APPLE_PROVIDER_TOKEN = "128025348";
+
+  function setupStoreCampaign() {
+    var ref = null;
+    try {
+      ref = new URLSearchParams(window.location.search).get("ref");
+    } catch (e) {
+      ref = null;
+    }
+    var askParent = !!(ref && ASK_PARENT_CAMPAIGNS.hasOwnProperty(ref));
+    var campaign = askParent ? ref : "website";
+
+    var appStore =
+      "https://apps.apple.com/app/apple-store/id1607897488?pt=" +
+      APPLE_PROVIDER_TOKEN +
+      "&ct=" +
+      campaign +
+      "&mt=8";
+    var playStore =
+      "https://play.google.com/store/apps/details?id=com.evolutus.luna&referrer=" +
+      encodeURIComponent(
+        "utm_source=lunatracker.app&utm_medium=" +
+          (askParent ? "ask_parent" : "website") +
+          "&utm_campaign=" +
+          campaign
+      );
+
+    document
+      .querySelectorAll('a[href^="https://apps.apple.com/us/app/luna-period-tracker-for-teens/"]')
+      .forEach(function (a) {
+        a.href = appStore;
+      });
+    document
+      .querySelectorAll('a[href="https://play.google.com/store/apps/details?id=com.evolutus.luna"]')
+      .forEach(function (a) {
+        a.href = playStore;
+      });
+  }
 
   /* ---------- Header ---------- */
 
