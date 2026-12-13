@@ -157,10 +157,10 @@ function nav(root, active) {
 }
 
 const badges = (root, id) => `<div class="store-badges">
-          <a href="${APP_STORE}" target="_blank" rel="noopener noreferrer" id="${id}-app-store">
+          <a href="${APP_STORE}" target="_blank" rel="noopener" id="${id}-app-store">
             <img src="${root}images/appstore.png" alt="Download Luna on the App Store" width="219" height="65" />
           </a>
-          <a href="${PLAY_STORE}" target="_blank" rel="noopener noreferrer" id="${id}-play-store">
+          <a href="${PLAY_STORE}" target="_blank" rel="noopener" id="${id}-play-store">
             <img src="${root}images/playstore.png" alt="Get Luna on Google Play" width="221" height="66" />
           </a>
         </div>`;
