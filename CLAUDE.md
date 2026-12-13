@@ -29,7 +29,7 @@ python -m http.server 8080
 - **`_build/content/privacy.html`, `terms.html`**: legal page bodies.
 - **`_build/icons.json`**: Material Design Icons SVG paths (same icon set the app uses).
 - Pages: `index.html`, `features.html`, `parents.html`, `learn.html` (hub), `learn/<slug>.html` (7 articles), `interactives.html` (hub), `interactives/<slug>.html` (6 interactives), `questions.html` (Question Box, with search), `privacy.html`, `terms.html`.
-- JSON-LD: home has `MobileApplication` + `FAQPage` (generated from `homeFaq`, so it always matches the visible FAQ); articles have `Article`; learn hub and interactives hub have `ItemList`; interactives have `LearningResource` + `FAQPage`.
+- JSON-LD: home has `MobileApplication` + `FAQPage` (generated from `homeFaq`, so it always matches the visible FAQ); parents has `FAQPage` (from its own FAQ list); articles have `Article`; learn hub and interactives hub have `ItemList`; interactives have `LearningResource` + `FAQPage`.
 - **`styles.css`**: all styles. **`site.js`**: mobile menu, scroll reveal, Question Box search, and the two interactives (reproductive-system diagram, menstrual-cycle stepper).
 - **`interactives.js`**: the Interactives pages only (drag-and-drop hormones, 28-day cycle wheel, feelings sorter, puberty-begins steps). Plain DOM, no Phaser. The labeled reproductive-system diagram reuses `setupBodyDiagram` in `site.js`. Interactive pages end with a "See more in the app" download band instead of the default one.
 - **`images/`**: screenshots, store badges, app icon; `images/learn/` and `images/symptoms/` are illustrations copied from the app's assets; `images/interactives/` is art from the puberty app.

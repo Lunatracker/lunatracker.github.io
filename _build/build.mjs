@@ -21,7 +21,7 @@ import { interactives } from "./interactives.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "..");
 const icons = JSON.parse(readFileSync(join(here, "icons.json"), "utf8"));
-const CSS_VERSION = "20261115a";
+const CSS_VERSION = "20261213e";
 const YEAR = 2026;
 // When the Learn articles went live on the site. Give an article an `updated`
 // date in content.mjs when its copy changes.
@@ -713,55 +713,173 @@ function parentsPage() {
   const root = "";
   const talking = questionSections.find((s) => s.id === "talking-to-adults");
   const steps = [
-    ["Set up your parent account", "Download Luna, choose \"I'm a parent,\" and create your account."],
-    ["Get a link code", "Luna gives you a short code to share with your child."],
-    ["Help your child track", "You'll see their cycle and get a heads-up before their period."],
+    ["Download Luna", "Install Luna on your phone and choose \"I'm a parent.\""],
+    ["Get a link code", "Subscribe to Luna+ and Luna gives you a short code. Your Luna+ covers your child's subscription, too."],
+    ["Your child says yes", "They enter the code on their phone and accept the link. Then you can follow along from yours."],
   ];
   const faq = [
     {
       q: "What can I see once we're linked?",
-      a: "You can see what your child tracks in Luna, like their period days, symptoms, and when the next period is likely to start. Everything except their notes. You can also turn on reminders that give you a heads-up before a period is likely to begin.",
+      a: "You can see your child's cycle calendar and symptoms, when their next period is likely to start, and add or change entries for them when they ask. You never see their notes, or what they read or look at in the app. You also get a private notes space of your own for each child.",
     },
     {
-      q: "My child is young. Do I need to be involved?",
-      a: "Yes. A child under 13 (or the age of privacy consent in your country) needs a linked parent account, and a parent gives consent before any of their data is stored in the cloud. Older teens can choose whether to link a parent.",
-    },
-    {
-      q: "Can I track for a child who doesn't have Luna yet?",
-      a: "Yes. Choose \"I'm a parent,\" then \"I'm tracking for my child.\" You'll answer a few questions about their cycle, then log their periods and symptoms on your own account and see when the next one is likely. This doesn't need Luna+. When your child gets Luna on their own phone, you can link with them and their history moves over.",
+      q: "Can I track for a child who doesn't have a phone yet?",
+      a: "Yes. Choose \"I'm a parent,\" then \"I'm tracking for my child.\" You'll answer a few questions about their cycle, then log their periods and symptoms on your own phone and see when the next one is likely. This doesn't need Luna+. When your child gets Luna on their own phone, you can link with them and their history moves over.",
     },
     {
       q: "Does my child need their own subscription?",
-      a: "No. Linking and backup are part of Luna+, and your Luna+ can cover your linked child's backup.",
+      a: "No. Linking a child needs Luna+ on your account, and your Luna+ covers your linked child's subscription too, including their backup.",
+    },
+    {
+      q: "What is a Lunagram?",
+      a: "A little card of encouragement you send your linked child from your home screen. Pick a message (for period days, big days, or just because), sign it, choose a card design and add a note if you like.",
+    },
+    {
+      q: "Can I track my own cycle, too?",
+      a: "Yes. Parents can track their own cycle alongside their child's.",
     },
     {
       q: "Can I link more than one child?",
-      a: "Yes, you can link up to four children and switch between them. Reminders follow the child you're currently viewing.",
+      a: "Yes, you can link up to four children and switch between them.",
+    },
+  ];
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+  const rows = [
+    {
+      color: "blue",
+      title: "See their cycle at a glance",
+      text: "Follow your child's calendar from your own phone: their period length, cycle length, when the next one is likely, and the symptoms they tend to get before and during it.",
+      img: ["images/parents/diary.jpg", "A parent's view of their child's cycle in Luna: period length, cycle length, days until the next period, and symptoms logged on period days"],
+    },
+    {
+      color: "pink",
+      title: "Help when they ask",
+      text: "Log a period day, flow or symptom for your child when they ask you to, right from your phone. Predictions are built for young cycles, so you both know what's coming.",
+      img: ["images/parents/day-sheet.jpg", "Logging a period day in Luna, with heavy flow and cramps selected"],
+    },
+    {
+      color: "orange",
+      title: "Send them support",
+      text: "A Lunagram is a little card of encouragement, sent right in the app. Pick a message for period days, a big day ahead, or just because, and sign it from you.",
+      img: ["images/parents/lunagram.jpg", "A Lunagram card reading \"You've got this, and I'm so proud of you!\" from Mom"],
+    },
+    {
+      color: "green",
+      title: "Start the conversation",
+      text: "Lessons explain periods and puberty in a friendly, age-appropriate way, including what to expect before a first period.",
+      img: ["images/pic01.jpg", "Interactive lesson in Luna showing the menstrual cycle at ovulation", 620, 760],
+      link: ["learn.html", "Read the lessons"],
     },
   ];
 
   return (
     head({
-      title: "For Parents: Luna Period Tracker for Teens",
+      title: "Luna for Parents: Help Your Child Track Their Period",
       description:
-        "How Luna helps parents and guardians support a child's first periods: link with a code, see upcoming periods, get a heads-up, and keep their notes private.",
+        "Follow your child's cycle from your own phone, get a heads-up the day before their period, and send encouragement. Their private notes stay private.",
       path: "parents.html",
       root,
+      extra: jsonLd(faqLd),
     }) +
     nav(root, "parents") +
     `
     <main id="main">
-      <section class="page-hero">
-        <div class="hero-card page-hero-card tone-light" style="${accentStyle("blue")}">
-          ${decor(3)}
-          <span class="icon-ring">${icon("handHeart")}</span>
-          <h1>Link to your child's Luna</h1>
+      <section class="home-hero">
+        <div class="home-hero-inner">
+          <div class="home-hero-copy reveal">
+            <div class="hero-lockup">
+              <p class="hero-tagline">Period tracker <span class="squiggle">for teens</span> <span class="tagline-note">and their parents</span></p>
+            </div>
+            <h1>Help them feel <span class="highlight">confident</span> about their period.</h1>
+            <p class="lede">
+              Luna is a period tracker built for tweens and teens, with a
+              parent connection built in. Follow your child's cycle from your
+              own phone, get a heads-up before their period, and help them be
+              ready without hovering.
+            </p>
+            ${badges(root, "hero")}
+            <ul class="hero-points">
+              <li>${icon("checkCircle")} No ads, ever</li>
+              <li>${icon("checkCircle")} Data is never sold</li>
+              <li>${icon("checkCircle")} Encrypted on the device</li>
+            </ul>
+          </div>
+          <div class="home-hero-art reveal">
+            <span class="blob blob-pink" aria-hidden="true"></span>
+            <span class="blob blob-teal" aria-hidden="true"></span>
+            <span class="blob blob-orange" aria-hidden="true"></span>
+            <div class="duo">
+              <img class="duo-phone duo-child" src="images/phone.png" alt="Your child's Luna calendar, with period days in purple and prep days in teal" width="452" height="928" />
+              <img class="duo-phone duo-parent" src="images/parents/phone-parent.png" alt="The parent's view in Luna: 3 days until Maya's next period, on the same calendar" width="452" height="928" fetchpriority="high" />
+              <div class="float-chip duo-chip-linked" aria-hidden="true">
+                <span class="chip-icon">${icon("cellphoneLink")}</span>
+                <span><strong>Linked</strong><br />Maya's phone</span>
+              </div>
+              <div class="float-chip duo-chip-lunagram" aria-hidden="true">
+                <span class="chip-icon chip-icon-pink">${icon("heart")}</span>
+                <span><strong>Lunagram sent</strong><br />You've got this!</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="page-hero-sub sub-black">With a parent account, you can follow your child's cycle and get a heads-up before their period is likely to start, so supplies are ready and nobody is caught off guard.</p>
       </section>
 
-      <section class="section section-tight" aria-label="How to link">
+      <section class="section" aria-labelledby="peek-title">
         <div class="container">
+          <header class="section-head reveal">
+            <h2 id="peek-title">Give them the confidence to manage their period</h2>
+          </header>
+          <div class="tile-grid">
+            ${[
+              ["blue", "cellphoneLink", "Track together", "Link to your child's Luna and follow their calendar, predicted periods and prep days."],
+              ["primary", "bellRing", "A heads-up the day before", "Luna lets you know the day before a period is likely, so supplies are ready."],
+              ["orange", "calendarHeart", "No phone yet? No problem.", "Track their cycle on your phone, then pass it over when they're ready."],
+              ["pink", "heart", "Send a Lunagram", "A little card of encouragement for period days, big days, or just because."],
+            ]
+              .map(
+                ([c, i, t, d], n) => `<article class="feature-tile reveal" style="${accentStyle(c)}">
+              <span class="feature-tile-art">${decor(n)}<span class="icon-ring">${icon(i)}</span></span>
+              <h3>${esc(t)}</h3>
+              <p>${esc(d)}</p>
+            </article>`
+              )
+              .join("\n            ")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white" aria-label="How Luna helps parents">
+        <div class="container rows">${rows
+          .map(
+            (r, i) => `
+          <article class="row${i % 2 ? " row-flip" : ""} reveal">
+            <div class="row-media">
+              <img src="${r.img[0]}" alt="${esc(r.img[1])}" width="${r.img[2] || 620}" height="${r.img[3] || 768}" loading="lazy" />
+            </div>
+            <div class="row-copy">
+              <h2>${esc(r.title)}</h2>
+              <p>${esc(r.text)}</p>
+              ${r.link ? `<a class="text-link" href="${r.link[0]}">${r.link[1]} ${icon("arrowRight")}</a>` : ""}
+            </div>
+          </article>`
+          )
+          .join("")}
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="link-title">
+        <div class="container">
+          <header class="section-head reveal">
+            <h2 id="link-title">Linked in three steps</h2>
+          </header>
           <ol class="steps">
             ${steps
               .map(
@@ -776,19 +894,22 @@ function parentsPage() {
         </div>
       </section>
 
-      <section class="section section-white">
+      <section class="section section-white" aria-labelledby="see-title">
         <div class="container">
-          <div class="tile-grid three">
+          <header class="section-head reveal">
+            <h2 id="see-title">Helpful, not hovering</h2>
+            <p>Your child always knows what you can see.</p>
+          </header>
+          <div class="tile-grid two">
             ${[
-              ["green", "bookOpenVariant", "They learn the basics", "Lessons written for kids and teens cover first periods, supplies, cramps and hormones, in a calm, shame-free voice."],
-              ["pink", "calendarClock", "They're ready in time", "Predictions made for irregular early cycles, plus prep days, mean fewer surprises at school."],
-              ["purple", "shieldLock", "Their space stays safe", "No ads, no data selling, an optional passcode, and notes that stay private."],
+              ["blue", "accountHeart", "What you can see", ["Their cycle calendar and symptoms", "When their next period is likely", "Prep days and a heads-up the day before", "Add or change entries when they ask"]],
+              ["purple", "shieldLock", "What stays theirs", ["Their private notes, always", "What they read or look at in the app", "An optional passcode on their phone", "No ads, and their data is never sold"]],
             ]
               .map(
-                ([c, i, t, d], n) => `<article class="feature-tile reveal" style="${accentStyle(c)}">
-              <span class="feature-tile-art">${decor(n + 1)}<span class="icon-ring">${icon(i)}</span></span>
-              <h2>${t}</h2>
-              <p>${d}</p>
+                ([c, i, t, items], n) => `<article class="feature-tile see-tile reveal" style="${accentStyle(c)}">
+              <span class="feature-tile-art">${decor(n + 2)}<span class="icon-ring">${icon(i)}</span></span>
+              <h3>${t}</h3>
+              <ul class="checks">${items.map((p) => `<li>${icon("checkCircle")} ${esc(p)}</li>`).join("")}</ul>
             </article>`
               )
               .join("\n            ")}
@@ -799,21 +920,46 @@ function parentsPage() {
       <section class="section" aria-labelledby="talk-title">
         <div class="container narrow">
           <header class="section-head reveal">
-            <p class="eyebrow">From the Question Box</p>
             <h2 id="talk-title">What we tell teens about talking to you</h2>
             <p>If your child seems hesitant, these answers from the app might help you start the conversation, too.</p>
           </header>
           <div class="qa-list">
             ${talking.items.map((item) => qa(item)).join("\n            ")}
           </div>
-          <p class="center"><a class="btn btn-outline" href="learn.html">Read the lessons your child sees ${icon("arrowRight")}</a></p>
+          <p class="center"><a class="btn btn-outline" href="questions.html">See all the questions ${icon("arrowRight")}</a></p>
         </div>
       </section>
 
-      <section class="section section-white" aria-labelledby="pfaq-title">
+      <section class="promise" aria-labelledby="promise-title">
+        <h2 id="promise-title" class="handwritten">the Luna promise ♡</h2>
+        <ul>
+          <li>${icon("advertisementsOff")} No ads, ever</li>
+          <li>${icon("shieldCheck")} Data is never sold</li>
+          <li>${icon("lock")} Encrypted on the device</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="about-title">
+        <div class="container narrow">
+          <div class="about-tile reveal">
+            <span class="icon-ring solid" style="${accentStyle("orange")}">${icon("school")}</span>
+            <div>
+              <h2 id="about-title">Made by a teacher</h2>
+              <p>
+                Luna was created by a middle school teacher who wanted
+                something genuinely helpful for their students: a period
+                tracker without ads or grown-up assumptions, that families
+                can use together.
+              </p>
+              <a class="text-link" href="mailto:${CONTACT}">${icon("email")} ${CONTACT}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white" id="faq" aria-labelledby="pfaq-title">
         <div class="container narrow">
           <header class="section-head reveal">
-            <p class="eyebrow">FAQ</p>
             <h2 id="pfaq-title">Questions from parents</h2>
           </header>
           <div class="qa-list">
@@ -822,7 +968,10 @@ function parentsPage() {
           <p class="center muted">Something else? Email us at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
         </div>
       </section>
-${downloadBand(root)}
+${downloadBand(root, "download", {
+  title: "Get Luna for your family",
+  text: "Download Luna, choose \"I'm a parent,\" and help your child feel confident with their period.",
+})}
     </main>` +
     footer(root)
   );

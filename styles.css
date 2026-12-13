@@ -665,6 +665,47 @@ a {
   filter: drop-shadow(0 24px 40px rgba(67, 81, 92, 0.28));
   animation: float 6s ease-in-out infinite;
 }
+.chip-icon.chip-icon-pink {
+  background: var(--pink);
+}
+
+/* Parents hero: the parent's phone in front, the child's tucked behind */
+.duo {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 100%);
+  height: 560px;
+}
+.duo-phone {
+  position: absolute;
+  filter: drop-shadow(0 20px 32px rgba(67, 81, 92, 0.28));
+}
+.duo-child {
+  width: 180px;
+  right: 4%;
+  top: 40px;
+  transform: rotate(8deg);
+}
+.duo-parent {
+  z-index: 2;
+  width: 236px;
+  left: 8%;
+  top: 70px;
+  animation: float 6s ease-in-out infinite;
+}
+.duo .float-chip {
+  z-index: 3;
+}
+.duo-chip-linked {
+  right: 0;
+  bottom: 70px;
+  animation: float 7s ease-in-out -2s infinite;
+}
+.duo-chip-lunagram {
+  left: -2%;
+  top: 26px;
+  animation: float 8s ease-in-out -4s infinite;
+}
 .blob {
   position: absolute;
   border-radius: 50%;
@@ -760,6 +801,15 @@ a {
 }
 .tile-grid.three {
   grid-template-columns: repeat(3, 1fr);
+}
+.tile-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 860px;
+  margin-inline: auto;
+}
+.see-tile .checks {
+  padding: 0 8px;
+  margin: 0;
 }
 .feature-tile {
   background: var(--white);
@@ -1721,7 +1771,8 @@ a {
     order: -1;
   }
   .steps,
-  .tile-grid.three {
+  .tile-grid.three,
+  .tile-grid.two {
     grid-template-columns: 1fr;
   }
   .footer-inner {
@@ -1793,6 +1844,19 @@ a {
   .chip-prep {
     right: 0;
   }
+  /* Keep the desktop layout and shrink it as a whole; the negative margin
+     hands back the height the scale frees up */
+  .home-hero-art:has(.duo) {
+    min-height: 0;
+    place-items: start;
+  }
+  .duo {
+    width: 460px;
+    transform: scale(0.72);
+    transform-origin: top center;
+    margin-left: calc((100% - 460px) / 2);
+    margin-bottom: -157px;
+  }
   .note {
     font-size: 1.4rem;
   }
@@ -1830,6 +1894,10 @@ a {
 }
 
 @media (max-width: 406px) {
+  .duo {
+    transform: scale(0.64);
+    margin-bottom: -202px;
+  }
   .wordmark {
     font-size: 1.6rem;
   }
