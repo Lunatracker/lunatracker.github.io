@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Caveat:wght@600&family=Outfit:wght@500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=20261213e" />
+    <link rel="stylesheet" href="../styles.css?v=20261213f" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Luna" />
@@ -43,12 +43,22 @@
   "author": {
     "@type": "Organization",
     "name": "The Luna team",
-    "url": "https://lunatracker.app/"
+    "url": "https://lunatracker.app/",
+    "parentOrganization": {
+      "@id": "https://lunatracker.app/#organization"
+    }
   },
   "publisher": {
     "@type": "Organization",
+    "@id": "https://lunatracker.app/#organization",
     "name": "Dotty Apps LLC",
+    "alternateName": "Dotty Apps",
     "url": "https://lunatracker.app/",
+    "email": "hello@lunatracker.app",
+    "sameAs": [
+      "https://apps.apple.com/us/developer/dotty-apps/id1830002651",
+      "https://play.google.com/store/apps/developer?id=Dotty+Apps"
+    ],
     "logo": {
       "@type": "ImageObject",
       "url": "https://lunatracker.app/images/base.png"
@@ -84,9 +94,9 @@
   ]
 }
     </script>
-    <script src="../interactives.js?v=20261213e" defer></script>
+    <script src="../interactives.js?v=20261213f" defer></script>
     <script>document.documentElement.classList.add("js")</script>
-    <script src="../site.js?v=20261213e" defer></script>
+    <script src="../site.js?v=20261213f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -257,6 +267,7 @@
         <div class="footer-brand">
           <a class="brand" href="../"><span class="brand-mark" style="--size:34px" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12A10 10 0 0 0 15 21.54A10 10 0 0 1 15 2.46A10 10 0 0 0 2 12Z"/></svg></span><span class="wordmark">Luna</span></a>
           <p>The period tracker made for teens and tweens. Made by a teacher.</p>
+          <p class="footer-maker">Luna Period Tracker for Teens is made by Dotty Apps LLC, on the App Store and Google Play.</p>
           <div class="store-badges">
           <a href="https://apps.apple.com/us/app/luna-period-tracker-for-teens/id1607897488" target="_blank" rel="noopener" id="footer-app-store">
             <img src="../images/appstore.png" alt="Download Luna on the App Store" width="219" height="65" />

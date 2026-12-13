@@ -1643,6 +1643,14 @@ a {
   margin: 16px 0 20px;
   max-width: 22em;
 }
+.footer-brand p:has(+ .footer-maker) {
+  margin-bottom: 8px;
+}
+.footer-brand .footer-maker {
+  margin-top: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
 .footer-brand .store-badges img {
   height: 42px;
 }

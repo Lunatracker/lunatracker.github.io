@@ -21,12 +21,53 @@ import { interactives } from "./interactives.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "..");
 const icons = JSON.parse(readFileSync(join(here, "icons.json"), "utf8"));
-const CSS_VERSION = "20261213e";
+const CSS_VERSION = "20261213f";
 const YEAR = 2026;
 // When the Learn articles went live on the site. Give an article an `updated`
 // date in content.mjs when its copy changes.
 const ARTICLES_PUBLISHED = "2026-09-16";
-const ORG = { "@type": "Organization", name: "Dotty Apps LLC", url: SITE };
+// One identity for the company and the app across every page, so search
+// engines and AI assistants tie this site, both store listings and every
+// name the app goes by to the same thing. Other apps are also called Luna;
+// disambiguatingDescription says which one this is without naming them.
+const APPLE_DEVELOPER = "https://apps.apple.com/us/developer/dotty-apps/id1830002651";
+const PLAY_DEVELOPER = "https://play.google.com/store/apps/developer?id=Dotty+Apps";
+const ORG = {
+  "@type": "Organization",
+  "@id": `${SITE}#organization`,
+  name: "Dotty Apps LLC",
+  alternateName: "Dotty Apps",
+  url: SITE,
+  email: CONTACT,
+  sameAs: [APPLE_DEVELOPER, PLAY_DEVELOPER],
+};
+// Articles and interactives credit "The Luna team"; a separate node, so it
+// doesn't reuse the company's @id under another name.
+const TEAM = { "@type": "Organization", name: "The Luna team", url: SITE, parentOrganization: { "@id": ORG["@id"] } };
+// The store titles are set for store search and differ; list them all here.
+const APP_NAME = "Luna Period Tracker for Teens";
+const APP_ALSO_KNOWN_AS = ["Luna", "Luna Teen First Period Tracker", "Luna: First Period Tracker"];
+const APP_DISAMBIGUATION =
+  "Made by Dotty Apps LLC (App Store id1607897488, Google Play com.evolutus.luna); not affiliated with other apps named Luna.";
+const appEntity = () => ({
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": `${SITE}#app`,
+  name: APP_NAME,
+  alternateName: APP_ALSO_KNOWN_AS,
+  disambiguatingDescription: APP_DISAMBIGUATION,
+  operatingSystem: "iOS, Android",
+  applicationCategory: "HealthApplication",
+  url: SITE,
+  image: `${SITE}images/phone.png`,
+  description:
+    "Luna is a period tracker built for teens, tweens, and anyone starting their period. Cycle predictions designed for teen bodies, prep-day reminders, interactive lessons, a Question Box of answers, and an optional parent link. No ads, and your data is never sold.",
+  author: ORG,
+  publisher: { "@id": ORG["@id"] },
+  installUrl: APP_STORE,
+  downloadUrl: [APP_STORE, PLAY_STORE],
+  sameAs: [APP_STORE, PLAY_STORE],
+});
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -195,6 +236,7 @@ function footer(root) {
         <div class="footer-brand">
           <a class="brand" href="${root || "./"}">${brandMark(34)}<span class="wordmark">Luna</span></a>
           <p>The period tracker made for teens and tweens. Made by a teacher.</p>
+          <p class="footer-maker">Luna Period Tracker for Teens is made by Dotty Apps LLC, on the App Store and Google Play.</p>
           ${badges(root, "footer")}
         </div>
         <div class="footer-cols">
@@ -289,20 +331,7 @@ function write(path, html) {
 
 function homePage() {
   const root = "";
-  const app = {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: "Luna Period Tracker For Teens",
-    operatingSystem: "iOS, Android",
-    applicationCategory: "HealthApplication",
-    url: SITE,
-    image: `${SITE}images/phone.png`,
-    description:
-      "Luna is a period tracker built for teens, tweens, and anyone starting their period. Cycle predictions designed for teen bodies, prep-day reminders, interactive lessons, and a Question Box of answers. No ads, and your data is never sold.",
-    author: { ...ORG, email: CONTACT },
-    installUrl: APP_STORE,
-    sameAs: [APP_STORE, PLAY_STORE],
-  };
+  const app = appEntity();
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -787,7 +816,8 @@ function parentsPage() {
         "Follow your child's cycle from your own phone, get a heads-up the day before their period, and send encouragement. Their private notes stay private.",
       path: "parents.html",
       root,
-      extra: jsonLd(faqLd),
+      extra: `${jsonLd(appEntity())}
+${jsonLd(faqLd)}`,
     }) +
     nav(root, "parents") +
     `
@@ -1171,7 +1201,7 @@ function articlePage(a, index) {
     inLanguage: "en",
     datePublished: ARTICLES_PUBLISHED,
     dateModified: updated(a),
-    author: { ...ORG, name: "The Luna team" },
+    author: TEAM,
     publisher: { ...ORG, logo: { "@type": "ImageObject", url: `${SITE}images/base.png` } },
     audience: { "@type": "PeopleAudience", suggestedMinAge: 9 },
   };
@@ -1599,7 +1629,7 @@ function interactivePage(x, index) {
     interactivityType: "active",
     datePublished: INTERACTIVES_PUBLISHED,
     dateModified: date,
-    author: { ...ORG, name: "The Luna team" },
+    author: TEAM,
     publisher: { ...ORG, logo: { "@type": "ImageObject", url: `${SITE}images/base.png` } },
     audience: { "@type": "PeopleAudience", suggestedMinAge: 9 },
   };
@@ -1830,9 +1860,13 @@ ${pages
 // Plain-text overview for AI assistants (https://llmstxt.org).
 write(
   "llms.txt",
-  `# Luna: Period Tracker for Teens
+  `# Luna Period Tracker for Teens
 
 > Luna is a period tracker app for teens, tweens, and anyone starting their period, made by Dotty Apps LLC for iOS and Android. It has cycle predictions designed for young, still-irregular cycles, prep-day reminders before a period is due, symptom, flow and mood logging, interactive lessons, and a Question Box of answers to common period and puberty questions. Luna has no ads and never sells user data. A parent or guardian can optionally link to a child's Luna to see upcoming periods; the child's notes stay private. Luna+ is an optional subscription that adds backup, photo backgrounds and stickers, and covers a linked child's backup.
+
+Also listed as: ${APP_ALSO_KNOWN_AS.filter((n) => n !== "Luna").map((n) => `"${n}"`).join(", ")} (App Store id1607897488, Google Play com.evolutus.luna). Developer: Dotty Apps LLC.
+
+Not affiliated with other apps named Luna.
 
 Contact: ${CONTACT}
 

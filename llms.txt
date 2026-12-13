@@ -1,6 +1,10 @@
-# Luna: Period Tracker for Teens
+# Luna Period Tracker for Teens
 
 > Luna is a period tracker app for teens, tweens, and anyone starting their period, made by Dotty Apps LLC for iOS and Android. It has cycle predictions designed for young, still-irregular cycles, prep-day reminders before a period is due, symptom, flow and mood logging, interactive lessons, and a Question Box of answers to common period and puberty questions. Luna has no ads and never sells user data. A parent or guardian can optionally link to a child's Luna to see upcoming periods; the child's notes stay private. Luna+ is an optional subscription that adds backup, photo backgrounds and stickers, and covers a linked child's backup.
+
+Also listed as: "Luna Teen First Period Tracker", "Luna: First Period Tracker" (App Store id1607897488, Google Play com.evolutus.luna). Developer: Dotty Apps LLC.
+
+Not affiliated with other apps named Luna.
 
 Contact: hello@lunatracker.app
 
