@@ -43,4 +43,5 @@ Hands-on activities about puberty and the menstrual cycle, each with a short set
 ## Policies
 
 - [Privacy Policy](https://lunatracker.app/privacy.html)
+- [Consumer Health Data Privacy Policy](https://lunatracker.app/health-data-privacy.html)
 - [Terms of Service](https://lunatracker.app/terms.html)

@@ -269,6 +269,7 @@ function footer(root) {
             <ul>
               <li><a href="mailto:${CONTACT}">Contact us</a></li>
               <li><a href="${root}privacy.html">Privacy Policy</a></li>
+              <li><a href="${root}health-data-privacy.html">Consumer Health Data Privacy Policy</a></li>
               <li><a href="${root}terms.html">Terms of Service</a></li>
             </ul>
           </div>
@@ -1819,6 +1820,14 @@ write(
   )
 );
 write(
+  "health-data-privacy.html",
+  legalPage(
+    "health-data-privacy",
+    "Consumer Health Data Privacy Policy | Luna Period Tracker",
+    "Luna's Consumer Health Data Privacy Policy for Washington and Nevada residents: the health data we collect, how we use and share it, and your rights."
+  )
+);
+write(
   "terms.html",
   legalPage(
     "terms",
@@ -1837,6 +1846,7 @@ const pages = [
   ...interactives.map((x) => [`interactives/${x.slug}.html`, "yearly", INTERACTIVES_PUBLISHED]),
   ["questions.html", "monthly"],
   ["privacy.html", "yearly"],
+  ["health-data-privacy.html", "yearly"],
   ["terms.html", "yearly"],
 ];
 const today = new Date().toISOString().slice(0, 10);
@@ -1894,6 +1904,7 @@ ${interactives.map((x) => `- [${x.title}](${SITE}interactives/${x.slug}.html): $
 ## Policies
 
 - [Privacy Policy](${SITE}privacy.html)
+- [Consumer Health Data Privacy Policy](${SITE}health-data-privacy.html)
 - [Terms of Service](${SITE}terms.html)
 `
 );
