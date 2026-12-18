@@ -132,7 +132,8 @@
         <h3>Anonymous usage data</h3>
         <p>
           We collect anonymous events (like "opened the calendar screen") to
-          understand how people use Luna and improve it.
+          understand how people use Luna and improve it. We never collect them
+          from a child under the minimum age in their country (see section 4).
         </p>
 
         <h3>Feedback you send</h3>
@@ -143,7 +144,9 @@
           day you sent it. We don't store your name, email, account, or
           anything else that says who sent it, so we can't reply to it or
           connect it to you. We keep it for one year. Please don't include
-          personal details in it. If you'd like an answer, email us instead.
+          personal details in it. If you'd like an answer, email us instead. A
+          child under the minimum age in their country is not shown the
+          feedback form.
         </p>
 
         <h3>Subscription information</h3>
@@ -205,16 +208,19 @@
             To fix crashes — Bugsnag receives device info, app state and an
             internal account number at crash time, so we can match a support
             request to its error reports; no health data, email or name is
-            included
+            included. For a child under the minimum age in their country, only
+            before Luna knows their age (see section 4)
           </li>
           <li>
             To improve the app — Mixpanel receives things like in-app events and
-            device type; no health data and no email
+            device type; no health data and no email. Never for a child under
+            the minimum age in their country
           </li>
           <li>
             To measure which of our Apple Ads ads lead people to install and
             subscribe to Luna (our legitimate interest in knowing which ads
-            work); never to show you ads
+            work); never to show you ads, and never for a child under the
+            minimum age in their country
           </li>
           <li>To respond to your support requests</li>
           <li>To comply with the law</li>
@@ -263,13 +269,9 @@
         <ul>
           <li>Keep Luna working, secure and free of fraud</li>
           <li>Manage subscriptions and restore purchases</li>
-          <li>Find and fix crashes and bugs</li>
           <li>
-            Understand, without names or health data, how the app is used
-          </li>
-          <li>
-            Measure which of our Apple Ads ads led to an install (ad
-            attribution)
+            Find and fix crashes and bugs, until Luna knows the person's age
+            (see below)
           </li>
         </ul>
         <p>
@@ -277,6 +279,36 @@
           do, to build a profile of them, or to contact them. Our service
           providers may use them only to do this work for us, and only the
           developer can see them in each provider's dashboard.
+        </p>
+
+        <h3>No usage data or crash reports from children under the minimum age</h3>
+        <p>
+          When a young person sets up Luna, we ask for their birthday. If they
+          are under the minimum age in their country (see section 5), then from
+          that moment Luna:
+        </p>
+        <ul>
+          <li>Sends no usage data to Mixpanel</li>
+          <li>Sends no crash reports to Bugsnag</li>
+          <li>
+            Does not collect which Apple Ads ad led to the install, anywhere in
+            the world
+          </li>
+          <li>Does not show the feedback form in Settings</li>
+        </ul>
+        <p>
+          Until Luna knows someone's age, their usage data stays on their phone.
+          It is sent only once Luna knows they have reached the minimum age in
+          their country. If they are under it, the usage data is deleted from
+          the phone without ever being sent. Crash reports are the one
+          exception: one may be sent before a birthday has been entered, so
+          that we can fix problems on the first screens of the app. Someone who
+          says they are a parent is treated as an adult.
+        </p>
+        <p>
+          Once a young person reaches the minimum age in their country, Luna
+          starts sending usage data and crash reports again the next time the
+          app is opened.
         </p>
       </section>
 
@@ -333,7 +365,9 @@
           of the app (including, on iPhone and iPad, which Apple Ads campaign
           led to the install, if any), and any feedback a person chooses to send
           us. None of these contains anything a person
-          has logged.
+          has logged. For a child under the minimum age in their country, the
+          only ones are the subscription service's record and any crash report
+          sent before they entered their birthday (see section 4).
         </p>
 
         <h3>Agreeing to this policy</h3>
@@ -580,13 +614,17 @@
           </li>
           <li>
             Mixpanel — anonymous app analytics. They receive things like in-app
-            events and device type — no health data, no email address.
+            events and device type — no health data, no email address. They
+            receive nothing about a child under the minimum age in their
+            country.
           </li>
           <li>
             Bugsnag — crash reporting. They receive device information, app
             state and an internal account number at the time of a crash, so we
             can match a support request to its error reports — no health data,
-            no email address, no name.
+            no email address, no name. For a child under the minimum age in
+            their country, they receive nothing once Luna knows the child's age
+            (see section 4).
           </li>
         </ul>
         <p>
@@ -612,7 +650,9 @@
           ads lead people to use and subscribe to Luna. It is never shared with
           ad networks or used to show you ads. If your phone is set to a country
           in the EU, the EEA or the UK, we collect it only for parents, never
-          for young people using Luna for themselves.
+          for young people using Luna for themselves. Everywhere else, we
+          collect it only once Luna knows the person has reached the minimum age
+          in their country, and never for a child under it.
         </p>
         <p>
           We also do not collect your location. Luna does not ask for location
